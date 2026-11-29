@@ -1,0 +1,67 @@
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_policy:
+        description: "Política de actualización de la PWA"
+        type: choice
+        required: true
+        default: optional
+        options:
+          - optional
+          - required
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build con PWA
+        env:
+          UPDATE_POLICY: ${{ github.event.inputs.update_policy || vars.UPDATE_POLICY || 'optional' }}
+        run: pnpm build
+
+      - name: Comprobar presupuesto de dist
+        run: pnpm check:dist
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

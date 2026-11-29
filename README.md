@@ -37,7 +37,8 @@ pnpm labs:pack                   # genera los ZIP de labs en dist-labs/
 ```
 
 Mapa de módulos, flujo de datos y ruta del contribuidor en
-[`docs/architecture.md`](docs/architecture.md).
+[`docs/architecture.md`](docs/architecture.md). Deploy, PWA y política de
+actualizaciones en [`docs/deploy.md`](docs/deploy.md).
 
 ## Convenciones de contenido
 

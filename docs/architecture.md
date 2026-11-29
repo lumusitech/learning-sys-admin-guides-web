@@ -123,6 +123,15 @@ Los datos de runtime (imágenes QEMU, state de Terraform, providers, discos)
 `public/` tal cual y no respeta `.gitignore`; por eso `pnpm check:dist` falla
 si `dist/` supera 80 MB.
 
+## PWA y deploy
+
+`scripts/build-pwa.mjs` se ejecuta al final de `pnpm build`: genera `sw.js`,
+`version.json` y precachea solo documentación y assets pequeños. El aviso de
+actualización vive en `src/scripts/pwa.ts` y `src/components/PwaUpdate.astro`;
+la política (`optional`/`required`) llega desde `UPDATE_POLICY` y viaja en
+`version.json`. El workflow `.github/workflows/deploy.yml` publica `dist/` en
+GitHub Pages. Detalles en [`docs/deploy.md`](deploy.md).
+
 `pnpm lint:assets` valida que cada link a `${BASE}labs/...` resuelva a un
 archivo de `public/labs`; `pnpm sync:labs --check --source=<dir>` compara
 hashes con el upstream y detecta drift (también corre en el workflow semanal).
