@@ -78,7 +78,7 @@ El setup:
 1. ejecuta `terraform init -upgrade` y descarga `kreuzwerker/docker`;
 2. aplica un contenedor `iac-web` con nginx en `http://localhost:8088/`;
 3. verifica `terraform output`, `docker ps` y la respuesta HTTP;
-4. deja el state local en `terraform/terraform.tfstate`.
+4. deja el state local y el provider en `~/.local/share/learning-sys-admin/labs/iac/terraform/` (o `$LAB_DATA_DIR`), fuera de `public/`.
 
 ---
 
@@ -90,8 +90,9 @@ cd public/labs/iac
 # Estado del laboratorio
 ./scripts/verify.sh
 
-# Terraform directo
-cd terraform
+# Terraform directo (copia de trabajo fuera de public/)
+TF_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform"
+cd "$TF_DIR"
 terraform state list
 terraform plan
 terraform output
@@ -104,15 +105,15 @@ cd ..
 ./scripts/reset.sh
 
 # Destruir la infraestructura
-cd terraform && terraform destroy -auto-approve
+cd "$TF_DIR" && terraform destroy -auto-approve
 ```
 
 ---
 
 ## ⚠️ Notas
 
-- El state es **local** (`terraform.tfstate`); en producción usa un backend remoto con locking (S3 + DynamoDB, GCS, Terraform Cloud, etc.).
-- `.terraform/` y `*.tfstate` están en `.gitignore`; el lock del provider (`.terraform.lock.hcl`) sí se versiona.
+- El state es **local** (`terraform.tfstate`) y vive en la copia de trabajo fuera de `public/`; en producción usa un backend remoto con locking (S3 + DynamoDB, GCS, Terraform Cloud, etc.).
+- `.terraform/` y `*.tfstate` no se publican: se generan en `~/.local/share/learning-sys-admin/labs/iac/` (o `$LAB_DATA_DIR`). El lock del provider (`.terraform.lock.hcl`) sí se versiona junto al código Terraform.
 - El provider usa el socket de Docker; en macOS es `/var/run/docker.sock` con Docker Desktop.
 - El contenedor `iac-web` es desechable. `reset.sh` lo borra y vuelve a aplicar.
 - Terraform no “arregla” drift automáticamente: hay que ejecutar `plan`/`apply`.

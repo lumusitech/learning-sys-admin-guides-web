@@ -36,7 +36,7 @@ El sitio deja de responder. `terraform plan` detecta que el recurso del state ya
 ```bash
 cd public/labs/iac
 ./scripts/break.sh 01
-cd terraform && terraform plan -detailed-exitcode
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform" && terraform plan -detailed-exitcode
 ```
 
 ---
@@ -81,7 +81,7 @@ Si el objeto desapareció, el plan propone crearlo. Si cambió un atributo (puer
 cd public/labs/iac
 ./scripts/break.sh 01
 docker ps -a --filter name=iac-web
-cd terraform
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform"
 terraform plan -detailed-exitcode
 ```
 

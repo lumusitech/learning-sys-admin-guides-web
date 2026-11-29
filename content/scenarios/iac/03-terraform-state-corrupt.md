@@ -38,7 +38,7 @@ El archivo `terraform.tfstate` quedó truncado o con JSON inválido. La infraest
 ```bash
 cd public/labs/iac
 ./scripts/break.sh 03
-cd terraform && terraform plan
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform" && terraform plan
 ```
 
 ---
@@ -80,7 +80,7 @@ Antes de tocar nada:
 ```bash
 cd public/labs/iac
 ./scripts/break.sh 03
-cd terraform
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform"
 terraform plan
 head -c 80 terraform.tfstate
 ```

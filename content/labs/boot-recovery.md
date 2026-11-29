@@ -76,15 +76,15 @@ cd public/labs/boot
 
 El setup:
 
-1. descarga `debian-12-nocloud-amd64.qcow2` (unos 400 MB) en `cache/`;
+1. descarga `debian-12-nocloud-amd64.qcow2` (unos 400 MB) en `~/.local/share/learning-sys-admin/labs/boot/cache/` (o `$LAB_DATA_DIR`), fuera de `public/`;
 2. crea una imagen dorada `golden.qcow2` y la provisiona por consola serie:
    - contraseña de root `labroot`;
    - GRUB con menú de 30 segundos y salida por serie;
    - `multi-user.target` y `serial-getty` en `ttyS0`;
-3. crea `disk.qcow2`, una capa desechable sobre la imagen dorada;
+3. crea `disk.qcow2`, una capa desechable sobre la imagen dorada, en el mismo directorio de datos;
 4. arranca la VM y ejecuta `verify.sh`.
 
-La primera ejecución puede tardar varios minutos: descarga, arranque con TCG y provisión por serie. Las siguientes reutilizan la imagen dorada.
+La primera ejecución puede tardar varios minutos: descarga, arranque con TCG y provisión por serie. Las siguientes reutilizan la imagen dorada. Las imágenes **no se publican** en el sitio: viven en el directorio de datos local y se pueden borrar con `reset.sh --all`.
 
 Credenciales y consola:
 

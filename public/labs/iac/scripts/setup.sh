@@ -6,6 +6,8 @@ require "$TF_BIN"
 require docker
 require curl
 
+prepare_tf
+
 echo "Inicializando Terraform..."
 tf init -upgrade
 
@@ -16,5 +18,5 @@ wait_http 30
 bash scripts/verify.sh
 
 echo
-echo "Terraform: cd terraform && terraform plan"
+echo "Terraform: cd \"$TF_DIR\" && terraform plan"
 echo "Servicio:  http://localhost:${PORT}/"

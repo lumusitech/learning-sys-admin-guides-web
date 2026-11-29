@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updated": "2026-11-29",
+  "labs": [
+    {
+      "id": "boot-recovery",
+      "title": "Boot recovery con QEMU",
+      "docs": "/learning-sys-admin-guides-web/labs/boot-recovery/",
+      "entry": "public/labs/boot/scripts/setup.sh",
+      "platforms": ["macos", "linux"],
+      "requires": ["qemu", "qemu-img", "expect", "nc", "curl"],
+      "data": "~/.local/share/learning-sys-admin/labs/boot"
+    },
+    {
+      "id": "databases",
+      "title": "PostgreSQL, MySQL y MongoDB",
+      "docs": "/learning-sys-admin-guides-web/labs/databases/",
+      "entry": "public/labs/db/scripts/setup.sh",
+      "platforms": ["macos", "linux", "windows"],
+      "requires": ["docker", "docker-compose"],
+      "data": "contenedores Docker"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes con kind",
+      "docs": "/learning-sys-admin-guides-web/labs/kubernetes/",
+      "entry": "public/labs/k8s/scripts/setup.sh",
+      "platforms": ["macos", "linux"],
+      "requires": ["docker", "kind", "kubectl"],
+      "data": "cluster kind + contenedores"
+    },
+    {
+      "id": "identity-access",
+      "title": "Identidad, SSH, sudo y PAM",
+      "docs": "/learning-sys-admin-guides-web/labs/identity-access/",
+      "entry": "public/labs/identity/scripts/setup.sh",
+      "platforms": ["macos", "linux", "windows"],
+      "requires": ["docker", "docker-compose", "ssh", "ssh-keygen"],
+      "data": "contenedor identity-lab"
+    },
+    {
+      "id": "time",
+      "title": "NTP, chrony y zona horaria",
+      "docs": "/learning-sys-admin-guides-web/labs/time/",
+      "entry": "public/labs/time/scripts/setup.sh",
+      "platforms": ["macos", "linux", "windows"],
+      "requires": ["docker", "docker-compose"],
+      "data": "contenedores time-*"
+    },
+    {
+      "id": "iac",
+      "title": "Terraform con provider Docker",
+      "docs": "/learning-sys-admin-guides-web/labs/iac/",
+      "entry": "public/labs/iac/scripts/setup.sh",
+      "platforms": ["macos", "linux", "windows"],
+      "requires": ["docker", "terraform"],
+      "data": "~/.local/share/learning-sys-admin/labs/iac"
+    },
+    {
+      "id": "email",
+      "title": "Postfix y Dovecot",
+      "docs": "/learning-sys-admin-guides-web/labs/email/",
+      "entry": "public/labs/email/scripts/setup.sh",
+      "platforms": ["macos", "linux", "windows"],
+      "requires": ["docker", "docker-compose", "curl"],
+      "data": "contenedor mail-lab"
+    },
+    {
+      "id": "capstone",
+      "title": "Capstone de guardia",
+      "docs": "/learning-sys-admin-guides-web/labs/capstone/",
+      "entry": "public/labs/capstone/scripts/stage.sh",
+      "platforms": ["macos", "linux"],
+      "requires": ["docker", "docker-compose", "terraform", "kind"],
+      "data": "labs anteriores + cluster kind"
+    }
+  ]
+}
