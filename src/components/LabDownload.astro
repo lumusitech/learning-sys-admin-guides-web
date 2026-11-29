@@ -1,0 +1,82 @@
+---
+import { LABS_RELEASE, labPack } from '../data/labs';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const pack = labPack(id);
+const href = pack
+  ? `https://github.com/lumusitech/learning-sys-admin-guides-web/releases/download/${LABS_RELEASE}/${pack.file}`
+  : undefined;
+---
+
+{pack && (
+  <aside class="lab-download not-prose" aria-label="Descargar laboratorio para PC o Mac">
+    <div class="lab-download__eyebrow">🖥️ Laboratorio para PC/Mac</div>
+    <h2>{pack.title}</h2>
+    <p>
+      {pack.note} Tamaño del pack: <strong>{pack.size}</strong>.
+    </p>
+    <a class="lab-download__button" href={href} target="_blank" rel="noopener">
+      Descargar pack
+    </a>
+    <p class="lab-download__requires">
+      Requiere: {pack.requires.join(', ')}. En móvil no se descarga; las guías y comandos siguen disponibles en esta página.
+    </p>
+  </aside>
+)}
+
+<style>
+  .lab-download {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid var(--c-border, #d6d3d1);
+    border-radius: 0.75rem;
+    background: var(--c-surface, #fafaf9);
+  }
+
+  .lab-download__eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-muted, #57534e);
+  }
+
+  .lab-download h2 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .lab-download p {
+    margin: 0.35rem 0;
+  }
+
+  .lab-download__button {
+    display: inline-block;
+    margin: 0.75rem 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--c-accent, #0f766e);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .lab-download__button:hover {
+    filter: brightness(1.08);
+  }
+
+  .lab-download__requires {
+    font-size: 0.9rem;
+    color: var(--c-muted, #57534e);
+  }
+
+  @media (max-width: 47.99rem) {
+    .lab-download {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+name: Labs release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag del release (por ejemplo labs-v1)"
+        required: true
+        default: "labs-v1"
+  push:
+    tags:
+      - "labs-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Crear packs
+        run: bash scripts/package-labs.sh dist-labs
+
+      - name: Publicar release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-labs/*.zip --clobber
+          else
+            gh release create "$TAG" dist-labs/*.zip \
+              --title "Labs $TAG" \
+              --notes "Packs de laboratorios para PC/Mac. El contenido de las guías sigue en GitHub Pages." \
+              --latest
+          fi

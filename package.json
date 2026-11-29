@@ -9,6 +9,7 @@
     "dev": "pnpm search:index && astro dev",
     "build": "pnpm search:index && astro build",
     "check:dist": "node scripts/check-dist-size.mjs",
+    "labs:pack": "bash scripts/package-labs.sh",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
