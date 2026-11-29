@@ -2,9 +2,16 @@
 set -euo pipefail
 
 LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TF_DIR="$LAB_DIR/terraform"
+SOURCE_TF="$LAB_DIR/terraform"
+DATA_ROOT="${LAB_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs}"
+TF_DIR="$DATA_ROOT/iac/terraform"
 TF_BIN="${TF_BIN:-terraform}"
 PORT="${PORT:-8088}"
+
+prepare_tf() {
+  mkdir -p "$TF_DIR"
+  cp "$SOURCE_TF"/*.tf "$SOURCE_TF"/.terraform.lock.hcl "$TF_DIR"/
+}
 
 tf() {
   (cd "$TF_DIR" && "$TF_BIN" "$@")

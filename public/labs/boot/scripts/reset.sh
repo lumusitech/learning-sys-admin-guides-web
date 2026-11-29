@@ -5,8 +5,7 @@ source "$(dirname "$0")/lib.sh"
 case "${1:-}" in
   --all)
     stop_vm
-    rm -f "$DISK_IMAGE" "$GOLDEN_IMAGE" "$PID_FILE" "$LAB_DIR"/serial.log
-    rm -rf "$LAB_DIR/cache"
+    rm -rf "$DATA_DIR"
     echo "Laboratorio eliminado (imágenes y discos)."
     ;;
   01|02|03|04|"")

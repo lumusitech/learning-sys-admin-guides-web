@@ -4,7 +4,7 @@ source "$(dirname "$0")/lib.sh"
 
 require_tools "$QEMU_BIN" qemu-img curl expect nc
 
-mkdir -p "$LAB_DIR/cache"
+mkdir -p "$DATA_DIR/cache"
 
 if [ ! -s "$BASE_IMAGE" ] || [ "$(wc -c < "$BASE_IMAGE")" -lt 100000000 ]; then
   echo "Descargando la imagen base de Debian (unos 400 MB)..."

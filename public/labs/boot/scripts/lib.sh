@@ -3,16 +3,18 @@
 set -euo pipefail
 
 LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DATA_ROOT="${LAB_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs}"
+DATA_DIR="$DATA_ROOT/boot"
 cd "$LAB_DIR"
 
 SERIAL_PORT="${SERIAL_PORT:-4444}"
 ROOT_PASS="${ROOT_PASS:-labroot}"
 QEMU_BIN="${QEMU_BIN:-qemu-system-x86_64}"
 BASE_URL="https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-nocloud-amd64.qcow2"
-BASE_IMAGE="$LAB_DIR/cache/debian-12-nocloud-amd64.qcow2"
-GOLDEN_IMAGE="$LAB_DIR/golden.qcow2"
-DISK_IMAGE="$LAB_DIR/disk.qcow2"
-PID_FILE="$LAB_DIR/qemu.pid"
+BASE_IMAGE="$DATA_DIR/cache/debian-12-nocloud-amd64.qcow2"
+GOLDEN_IMAGE="$DATA_DIR/golden.qcow2"
+DISK_IMAGE="$DATA_DIR/disk.qcow2"
+PID_FILE="$DATA_DIR/qemu.pid"
 
 qemu_running() {
   [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null

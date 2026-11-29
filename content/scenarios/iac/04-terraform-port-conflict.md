@@ -38,7 +38,7 @@ El plan era válido, pero otro proceso ocupa el puerto `8088`. Terraform no pued
 ```bash
 cd public/labs/iac
 ./scripts/break.sh 04
-cd terraform && terraform apply -auto-approve
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform" && terraform apply -auto-approve
 ```
 
 ---
@@ -83,7 +83,7 @@ En el laboratorio, `break.sh 04` arranca `iac-conflict` en `8088` y borra `iac-w
 cd public/labs/iac
 ./scripts/break.sh 04
 docker ps --filter publish=8088
-cd terraform
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform"
 terraform apply -auto-approve
 ```
 

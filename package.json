@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "pnpm search:index && astro dev",
     "build": "pnpm search:index && astro build",
+    "check:dist": "node scripts/check-dist-size.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
@@ -24,7 +25,7 @@
     "sync": "node scripts/sync-content.mjs",
     "migrate:content": "node scripts/migrate-content.mjs",
     "new:guide": "node scripts/new-guide.mjs",
-    "verify": "pnpm lint:icons && pnpm lint:language && pnpm check && pnpm build && pnpm lint:content && pnpm lint:assets && pnpm test && pnpm test:e2e"
+    "verify": "pnpm lint:icons && pnpm lint:language && pnpm check && pnpm build && pnpm check:dist && pnpm lint:content && pnpm lint:assets && pnpm test && pnpm test:e2e"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

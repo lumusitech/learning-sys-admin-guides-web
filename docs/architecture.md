@@ -117,6 +117,12 @@ logs). Los assets se copian a `public/labs` con `pnpm sync:labs <sourceDir>`
 `public/labs` también aloja assets locales por módulo (`k8s`, `db`, `boot`, `identity`, `time`, `iac`, …). El sync
 solo copia/compara los archivos del upstream y **no borra** esos extras.
 
+Los datos de runtime (imágenes QEMU, state de Terraform, providers, discos)
+**no viven en `public/`**: se guardan en
+`~/.local/share/learning-sys-admin/labs/` o en `$LAB_DATA_DIR`. Astro copia
+`public/` tal cual y no respeta `.gitignore`; por eso `pnpm check:dist` falla
+si `dist/` supera 80 MB.
+
 `pnpm lint:assets` valida que cada link a `${BASE}labs/...` resuelva a un
 archivo de `public/labs`; `pnpm sync:labs --check --source=<dir>` compara
 hashes con el upstream y detecta drift (también corre en el workflow semanal).

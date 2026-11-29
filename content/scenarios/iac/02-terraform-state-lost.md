@@ -36,7 +36,7 @@ terraform state rm docker_container.web
 ```bash
 cd public/labs/iac
 ./scripts/break.sh 02
-cd terraform && terraform plan
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform" && terraform plan
 ```
 
 ---
@@ -76,7 +76,7 @@ Importar no valida que la configuración coincida: después hay que ejecutar `pl
 ```bash
 cd public/labs/iac
 ./scripts/break.sh 02
-cd terraform
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/learning-sys-admin/labs/iac/terraform"
 terraform state list
 docker ps --filter name=iac-web
 terraform plan

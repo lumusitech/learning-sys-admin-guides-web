@@ -32,6 +32,7 @@ pnpm migrate:content --section=guides  # migra una sección importada
 pnpm sync:allowlist <sourceDir>  # refresca el allowlist de ids upstream
 pnpm sync:labs <sourceDir>       # copia assets de labs a public/labs
 pnpm lint:assets                 # valida links a assets de labs
+pnpm check:dist                  # falla si el build supera 80 MB
 ```
 
 Mapa de módulos, flujo de datos y ruta del contribuidor en
