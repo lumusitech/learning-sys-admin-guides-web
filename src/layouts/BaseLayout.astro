@@ -4,6 +4,7 @@ import SearchBar from '../components/SearchBar.astro';
 import SidebarNav from '../components/SidebarNav.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import TocMenu from '../components/TocMenu.astro';
+import PwaUpdate from '../components/PwaUpdate.astro';
 import type { Heading } from '../lib/headings';
 import { getAllEntries, getNav } from '../lib/nav';
 import { base } from '../lib/base';
@@ -45,6 +46,10 @@ const pageTitle = title === 'Inicio' ? 'sysadmin.guides' : `${title} · sysadmin
       })();
     </script>
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>{pageTitle}</title>
 
     <script is:inline>
@@ -147,8 +152,11 @@ const pageTitle = title === 'Inicio' ? 'sysadmin.guides' : `${title} · sysadmin
       </div>
     </footer>
 
+    <PwaUpdate />
+
     <script>
       import '../scripts/enhance';
+      import '../scripts/pwa';
     </script>
 
     <style>

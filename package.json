@@ -7,7 +7,7 @@
   "description": "Sitio de estudio mobile-first para administración de servidores Linux y redes",
   "scripts": {
     "dev": "pnpm search:index && astro dev",
-    "build": "pnpm search:index && astro build",
+    "build": "pnpm search:index && astro build && node scripts/build-pwa.mjs",
     "check:dist": "node scripts/check-dist-size.mjs",
     "labs:pack": "bash scripts/package-labs.sh",
     "preview": "astro preview",

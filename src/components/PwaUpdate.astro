@@ -1,0 +1,35 @@
+<div
+  data-pwa-update
+  hidden
+  class="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 p-4 sm:items-center"
+>
+  <section
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pwa-update-title"
+    aria-describedby="pwa-update-message"
+    class="w-full max-w-md rounded-2xl border border-line bg-bg p-5 shadow-2xl"
+  >
+    <p class="text-xs font-semibold uppercase tracking-wide text-accent" data-pwa-kicker>Actualización</p>
+    <h2 id="pwa-update-title" class="mt-1 text-lg font-semibold" data-pwa-title>Nueva versión disponible</h2>
+    <p id="pwa-update-message" class="mt-2 text-sm text-muted" data-pwa-message>
+      Hay una versión nueva del contenido. Puedes actualizar ahora o seguir con la versión actual.
+    </p>
+    <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      <button
+        type="button"
+        data-pwa-dismiss
+        class="inline-flex min-h-11 items-center justify-center rounded-lg border border-line px-4 text-sm font-medium text-muted hover:text-fg"
+      >
+        Seguir con esta versión
+      </button>
+      <button
+        type="button"
+        data-pwa-refresh
+        class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-bg hover:opacity-90"
+      >
+        Actualizar ahora
+      </button>
+    </div>
+  </section>
+</div>
