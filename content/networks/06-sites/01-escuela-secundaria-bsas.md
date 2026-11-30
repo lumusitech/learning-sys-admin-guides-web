@@ -1,0 +1,338 @@
+---
+title: "🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 8 ambientes"
+level: "Avanzado"
+section: "networks"
+meta:
+  - label: "Contexto"
+    value: "Escuela secundaria, Pcia. de Buenos Aires; 2 plantas; 8 ambientes"
+  - label: "Punto de partida"
+    value: "Internet Telered por coaxil en dirección; 70% con conexión, 30% sin instalar"
+  - label: "Objetivo"
+    value: "Distribuir internet y una LAN estable a aulas, preceptoría, vicedirección y dirección"
+  - label: "Comparativa"
+    value: "Parche mínimo vs. red recomendada vs. inversión premium"
+  - label: "Ver también"
+    links:
+      - id: "networks/06-sites/02-proyecto-de-red-desde-cero"
+        label: "Método: proyecto de red desde cero"
+      - id: "networks/09-reference/02-cableado-y-medios"
+        label: "Cableado y medios"
+      - id: "networks/02-switching/01-vlans"
+        label: "VLAN 802.1Q"
+---
+
+# 🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 8 ambientes
+
+---
+
+## 🎯 El problema real
+
+Una escuela secundaria de la Provincia de Buenos Aires tiene internet de **Telered por coaxil** en la dirección. El edificio tiene **planta baja y planta alta**, y unos **8 ambientes** que necesitan red:
+
+- dirección;
+- vicedirección;
+- preceptoría;
+- cuatro aulas;
+- biblioteca.
+
+En el relevamiento que motivó esta guía, alrededor del **70%** de las escuelas tiene alguna conexión y el **30%** todavía no la tiene instalada, o la consigue como puede a través de un ISP. El problema no es solo “llevar internet”: es que el coaxil llega a un punto y no se puede ramificar por el edificio como si fuera una instalación eléctrica.
+
+La pregunta correcta no es “¿qué router compro?”, sino:
+
+> ¿Cómo convierto una única entrada WAN en una red LAN segmentada, administrable y segura para 8 ambientes, sin gastar de más y sin dejar una bomba de tiempo?
+
+---
+
+## 🧠 Modelo mental: no es “repartir internet”, es construir una red
+
+Hay tres planos que conviene separar desde el primer día:
+
+| Plano | Qué resuelve | Ejemplo |
+|---|---|---|
+| **WAN / borde** | Traer internet del ISP | Módem Telered, router/firewall, NAT |
+| **LAN / distribución** | Llevar la red a cada ambiente | Switches, cableado, VLANs, rack |
+| **Acceso / usuarios** | Conectar personas y dispositivos | Wi-Fi, puertos de aula, impresoras |
+
+El **coaxil no se ramifica** con splitters caseros dentro de la escuela. El módem del ISP se queda en el punto de entrada; desde ahí sale **Ethernet** hacia el router/firewall y empieza la LAN. Si hay que mover el módem o tocar el coaxil, lo hace el ISP.
+
+### La regla de oro
+
+> Un router, un firewall, un DHCP, una puerta de salida. Todo lo demás es switching y acceso.
+
+Cada router adicional que se conecta “para tener más puertos” crea otro NAT, otro DHCP y otra red que nadie documenta. Ese es el origen de la mitad de los problemas de una escuela.
+
+---
+
+## 📋 Relevamiento antes de comprar
+
+Antes de elegir marcas, hay que medir el edificio. Una planilla simple evita comprar de más o quedarse corto.
+
+| Dato | Qué preguntar | Por qué importa |
+|---|---|---|
+| Ambientes | Lista, planta, uso, cantidad de personas | Dimensiona tomas, APs y switches |
+| Tomas existentes | ¿Hay cableado? ¿Categoría? ¿Certificado? | Evita repetir obra |
+| Puestos | PC fijas, notebooks, proyectores, impresoras | Capacidad y puertos |
+| Dispositivos | Teléfonos, cámaras, TV, laboratorio | VLAN y PoE |
+| Distancias | Recorrido real del cable, no en línea recta | Límite de 90 m permanente |
+| Canalizaciones | Caños, cielorraso, cámaras, patios | Costo de instalación |
+| Energía | Tablero, tomas, UPS, puesta a tierra | Estabilidad y seguridad |
+| ISP | Telered, coaxil/HFC, IP pública/CGNAT, bridge | Diseño de WAN y VPN |
+| Wi-Fi | Muros, cantidad de aulas, interferencia | Cantidad y ubicación de APs |
+| Operación | ¿Quién administra? ¿Hay referente TIC? | Soporte real, no solo instalación |
+| Seguridad | Horarios, accesos, personas ajenas | VLAN de invitados y rack cerrado |
+
+### Preguntas que definen el diseño
+
+1. ¿La escuela necesita **Wi-Fi para alumnos** o solo docentes y administración?
+2. ¿Hay **servidor local**, laboratorio o recursos que deban funcionar sin internet?
+3. ¿Se van a conectar **cámaras, impresoras o teléfonos**?
+4. ¿El ISP entrega **IP pública** o CGNAT? ¿Permite **bridge**?
+5. ¿Hay **dos plantas** con losa de hormigón? ¿Dónde está el hueco vertical?
+6. ¿Quién va a **administrar** VLANs, claves y firmware cuando termine el proyecto?
+
+Sin estas respuestas, cualquier topología es una apuesta.
+
+---
+
+## 🗺️ Topología recomendada
+
+Para 8 ambientes y dos plantas, la topología correcta es **estrella jerárquica**, no cadena de switches:
+
+```text
+Internet
+  │ coaxil / HFC
+  ▼
+[Módem Telered]  (en el punto de entrada; idealmente en bridge)
+  │ Ethernet
+  ▼
+[Firewall / Router]  ← único DHCP, NAT, VLANs, reglas
+  │ trunk 802.1Q
+  ▼
+[Switch core / rack dirección]
+  ├── trunk / fibra ──► [Switch planta baja] ──► aulas, preceptoría, biblioteca, APs
+  └── trunk / fibra ──► [Switch planta alta] ──► aulas, vicedirección, APs
+```
+
+### Distribución de los 8 ambientes
+
+| Planta | Ambientes | Tomas mínimas |
+|---|---|---:|
+| Baja | Dirección, vicedirección, preceptoría, aula 1, aula 2, biblioteca | 2 por oficina/aula; 4 en biblioteca |
+| Alta | Aula 3, aula 4 | 2 por aula + AP de pasillo |
+| Pasillos | APs de techo | 1 por AP |
+
+En total, un diseño cómodo ronda **24–30 tomas** contando APs, impresoras y reservas. No compres un switch de 48 puertos si no tienes tomas; compra el switch que puedas alimentar, rackear y mantener.
+
+### ¿Core separado o un solo switch?
+
+- **Recomendado:** un switch core de 8–24 puertos en el rack y un switch de acceso por planta. Permite trunk, VLANs, PoE y reemplazo por partes.
+- **Mínimo:** un switch administrable de 24 puertos en el rack y tiradas directas a los 8 ambientes, si ninguna supera los 90 m y el edificio lo permite.
+- **Evitar:** cadena de switches de 8 puertos de escritorio, uno colgando de otro, sin VLAN ni documentación.
+
+Si la distancia entre plantas o edificios supera los 100 m, o hay riesgos de tierra/tormenta, el backbone debe ser **fibra óptica**, no cobre.
+
+---
+
+## 🧩 VLANs y direccionamiento
+
+Una escuela no necesita 20 VLANs, pero sí separar lo que no debe mezclarse:
+
+| VLAN | Nombre | Red | Uso |
+|---:|---|---|---|
+| 10 | MGMT | `10.10.10.0/24` | Switches, APs, firewall |
+| 20 | DIRECCION | `10.10.20.0/24` | Dirección, vicedirección, secretaría |
+| 30 | DOCENTES | `10.10.30.0/24` | Docentes, preceptoría, biblioteca |
+| 40 | ALUMNOS | `10.10.40.0/24` | Wi-Fi y PCs de alumnos |
+| 50 | INVITADOS | `10.10.50.0/24` | Visitantes; solo internet |
+| 60 | IMPRESORAS/IOT | `10.10.60.0/24` | Impresoras, cámaras, proyector |
+| 999 | NATIVA/BLACKHOLE | — | Sin uso; evita VLAN 1 |
+
+Reglas de firewall mínimas:
+
+- **Alumnos** → internet y recursos educativos; no pueden iniciar conexiones a dirección, preceptoría, management ni impresoras.
+- **Invitados** → solo internet; aislamiento de clientes; sin acceso a la LAN.
+- **Docentes** → internet, impresoras y biblioteca; no management.
+- **Dirección** → internet y recursos administrativos; no management salvo excepción.
+- **MGMT** → solo desde el equipo de administración o VPN.
+- **Impresoras/IOT** → solo los puertos y destinos necesarios.
+
+La VLAN **no es seguridad por sí sola**: sin reglas de firewall, dos VLANs pueden enrutarse entre sí. El firewall es el que decide.
+
+### DHCP y DNS
+
+- Un solo DHCP: el firewall/router. No dejes el DHCP del módem Telered activo si está en bridge; si no se puede, documenta el doble NAT.
+- Reservas por MAC para impresoras, APs y servidores.
+- DNS: el del ISP o un resolver filtrado (NextDNS, Pi-hole) para bloquear malware y contenido no educativo.
+- NTP: usa el del firewall o un pool; no dependas de la hora de los equipos.
+
+---
+
+## 🔌 Cableado: interior, exterior y coaxil
+
+El cableado es la parte que más caro sale cambiar después. Aquí sí conviene no improvisar.
+
+| Tramo | Cable recomendado | Por qué |
+|---|---|---|
+| Interior, aulas y oficinas | **Cat6 U/UTP 100% cobre, 23 AWG** | 1 GbE con margen; 90 m permanente + 10 m de patch |
+| Interior con interferencia | **Cat6 F/UTP** o Cat6a F/UTP | Protección contra EMI; respeta puesta a tierra |
+| Backbone entre plantas | **Cat6** si < 90 m; **fibra OM3/OS2** si hay distancia o riesgo eléctrico | Fibra evita bucles de tierra y rayos |
+| Exterior / patio | **Cat6 exterior UV, LLDPE, gel-filled o armored** | Resistencia a sol, lluvia y roedores |
+| Enterrado directo | **Fibra o cable exterior armored/gel-filled** | No uses cable interior en caño enterrado |
+| Coaxil del ISP | **No se toca**: RG6/RG11 del ISP, módem en el punto de entrada | Evita pérdidas, splitters y fallas de DOCSIS |
+
+Reglas prácticas:
+
+- **Nada de CCA** (copper-clad aluminum) para tramos permanentes; exige cobre.
+- No crimpes cable sólido directamente: usa keystone, patch panel y patch cords.
+- Respeta **90 m** de cable permanente; el canal completo no debe superar 100 m.
+- Separa al menos 30 cm del cableado eléctrico; cruza a 90°.
+- Usa caño, bandeja o canaleta; sella pasos cortafuego.
+- Etiqueta ambos extremos: `PB-AULA1-01`, `PA-AP2-01`.
+- Certifica los enlaces con tester; guarda el informe.
+- Para exteriores, usa **protección contra sobretensión** y puesta a tierra; si hay tormentas, fibra.
+
+### El coaxil de Telered
+
+- El módem se queda cerca del punto de entrada; no lo muevas sin el ISP.
+- No agregues splitters “para llevar señal a otra aula”; el coaxil no es una LAN.
+- Desde el módem sale **Ethernet** al firewall. Si el módem no tiene puerto Ethernet o está bloqueado, pide al ISP el modo bridge o el equipo adecuado.
+- Si Telered entrega **CGNAT**, no tendrás IP pública para VPN entrante; usa VPN con relay, IPv6 si está disponible, o pide IP pública al ISP.
+
+---
+
+## 📦 Marcas y equipamiento por presupuesto
+
+No existe “la mejor marca” universal. Para una escuela, la prioridad es **soporte, repuestos, administración y presupuesto**, no el datasheet más grande.
+
+### Nivel 1 — Parche temporal (salir del paso)
+
+| Componente | Ejemplo | Cuándo usarlo |
+|---|---|---|
+| Router | El del ISP, o un router consumer de gama alta | Solo mientras se aprueba el proyecto |
+| Switch | Switch no administrable de 8/16 puertos | Si no hay VLAN ni PoE |
+| Wi-Fi | Repetidores/mesh consumer | Cobertura puntual, no como red definitiva |
+| Cable | Cat5e existente o Cat6 básico | Reutilizar lo que ya está certificado |
+
+**Riesgos:** un solo dominio de broadcast, sin VLAN, sin aislamiento de invitados, sin PoE centralizado, sin gestión, bucles por cadena de switches y un solo punto de falla. Sirve para una semana, no para un año.
+
+### Nivel 2 — Recomendado para 8 ambientes
+
+| Componente | Opciones habituales | Criterio |
+|---|---|---|
+| Firewall/router | MikroTik hEX/RB5009, TP-Link Omada ER605, Ubiquiti UniFi UXG-Lite, pfSense en mini PC | VLANs, DHCP, NAT, firewall, VPN |
+| Core | Switch administrable 8–24 puertos con 2 SFP | Trunk, VLAN, spanning tree, backups |
+| Acceso | 2 switches PoE 24 puertos (uno por planta) | PoE para APs, puertos de aula |
+| Wi-Fi | TP-Link Omada EAP610/650, Ubiquiti U6+, Aruba Instant On AP22 | 4–6 APs, gestión centralizada |
+| Rack | 12–18U, cerrado, con ventilación | Orden y seguridad |
+| UPS | 1–2 para firewall, core y switches | 15–30 min de autonomía |
+| Cableado | Cat6 cobre + keystones + patch panel | La base de todo |
+
+Esta es la opción que suele tener mejor relación costo/beneficio: **marcas SMB con controlador**, VLANs, PoE y repuestos accesibles.
+
+### Nivel 3 — “Lo mejor de lo mejor” (cuando el presupuesto lo permite)
+
+| Componente | Ejemplo | Cuándo se justifica |
+|---|---|---|
+| Core/acceso | Cisco Catalyst 9200/9300, Aruba CX 6300, Juniper EX | Soporte, 802.1X, stack, garantía |
+| Firewall | FortiGate, Palo Alto, Cisco FTD | IPS, filtrado, VPN, alta disponibilidad |
+| Wi-Fi | Aruba AP, Ruckus, Cisco Catalyst AP | Roaming, densidad, gestión enterprise |
+| Backbone | Fibra OM3/OS2 entre plantas | Distancia, tormentas, crecimiento |
+| Redundancia | Fuentes redundantes, stack, segundo WAN | Continuidad real |
+| Operación | Monitoring, 802.1X, backups automáticos | Red administrada, no solo instalada |
+
+Para 8 ambientes, un core redundant de data center es **sobredimensionado**. Si hay que elegir dónde poner el dinero: **cableado certificado, UPS, APs suficientes, firewall y capacitación** antes que un switch de gama alta.
+
+### Marcas baratas que conviene mirar
+
+- **TP-Link Omada:** relación precio/gestión muy buena; switches PoE y APs económicos.
+- **Ubiquiti UniFi:** ecosistema integrado; APs y switches confiables; requiere controlador.
+- **MikroTik:** router/firewall y switches con excelente relación precio/funciones; curva de aprendizaje mayor.
+- **Aruba Instant On:** simple, buena garantía; ideal para presupuesto medio.
+- **Cisco Business:** familiaridad Cisco, pero menor ecosistema que Catalyst.
+- **Equipo enterprise usado** (Cisco 2960X, Aruba 2920): puede servir, pero evalúa ruido, consumo, firmware, garantía y soporte; no lo compres sin repuestos.
+
+Evita marcas sin firmware, sin documentación, sin garantía local o con administración solo por app cloud obligatoria.
+
+---
+
+## 🛠️ Proyecto desde cero en 8 fases
+
+El detalle está en [Proyecto de red desde cero](/learning-sys-admin-guides-web/networks/06-sites/02-proyecto-de-red-desde-cero/). Para esta escuela, el orden es:
+
+1. **Relevamiento:** planos, ambientes, tomas, distancias, ISP y energía.
+2. **Requisitos:** usuarios, dispositivos, Wi-Fi, seguridad, disponibilidad y presupuesto.
+3. **Diseño lógico:** VLANs, direccionamiento, DHCP, DNS, reglas.
+4. **Diseño físico:** rack, switches, APs, recorridos, cableado, UPS.
+5. **Compras:** BOM, repuestos, garantías, licencias.
+6. **Obra:** cañerías, tiradas, terminaciones, patch panel, etiquetado.
+7. **Configuración:** firewall, switches, APs, VLANs, pruebas.
+8. **Entrega:** documentación, credenciales, backups, capacitación y soporte.
+
+### Cronograma realista para una escuela
+
+- **Semana 1–2:** relevamiento y diseño.
+- **Semana 3:** compras y coordinación con el ISP.
+- **Vacaciones o fin de semana largo:** obra de cableado.
+- **Semana 4–5:** configuración y pruebas.
+- **Semana 6:** capacitación y entrega.
+
+La obra no se hace con alumnos en el edificio. Coordina con dirección, mantenimiento y el ISP.
+
+---
+
+## ✅ Verificación y aceptación
+
+Antes de decir “está terminado”:
+
+- Cada ambiente tiene al menos una toma certificada y etiquetada.
+- Todos los APs tienen PoE y management.
+- Los alumnos no llegan a dirección, preceptoría ni management.
+- Invitados solo salen a internet; no ven la LAN.
+- DHCP entrega IP correcta por VLAN; no hay dos DHCP.
+- El firewall es el único NAT.
+- El Wi-Fi cubre aulas, pasillos y patio; el roaming funciona.
+- El backbone entre plantas no supera 90 m de cobre o es fibra.
+- UPS mantiene firewall, core y switches; probaste el apagado.
+- Configuraciones respaldadas y credenciales en un gestor seguro.
+- Hay un plano, un port map y un runbook de incidentes.
+
+---
+
+## 🧯 Errores frecuentes
+
+1. **Doble NAT:** módem + router + otro router; VPN y port forwarding dejan de funcionar.
+2. **Coaxil ramificado:** splitters que degradan DOCSIS y causan cortes.
+3. **Cadena de switches:** un switch de 8 puertos colgado de otro, sin STP ni VLAN.
+4. **VLAN 1 para todo:** sin separación de alumnos, invitados y administración.
+5. **Wi-Fi por intuición:** un AP por aula o uno solo para todo el edificio; muros y interferencia.
+6. **Sin UPS:** un corte de luz reinicia todo y pierde configuración no guardada.
+7. **Sin etiquetas:** el próximo que administre no sabe qué cable va a dónde.
+8. **Management expuesto:** switches y APs accesibles desde la red de alumnos.
+9. **Cable CCA o exterior interior:** falla a los pocos meses.
+10. **Comprar antes de medir:** switches de más, APs de menos, rack que no entra.
+
+---
+
+## 🎓 Decisión: parche, recomendado o premium
+
+| Situación | Decisión |
+|---|---|
+| No hay presupuesto ni aprobación | Parche temporal documentado, con fecha de revisión |
+| Hay 8 ambientes y se quiere estabilidad | **Nivel 2 recomendado**: firewall + 2 switches PoE + 4–6 APs + Cat6 |
+| Hay edificio nuevo, licitación o crecimiento | Nivel 3: fibra, enterprise, 802.1X, UPS y monitoreo |
+| Solo se necesita internet en dirección | Router del ISP + un AP; no construir una LAN para 8 ambientes |
+| 30% sin internet instalado | 4G/5G o Starlink temporal; no compartir vecinos sin acuerdo; planificar ISP definitivo |
+
+La mejor inversión para una escuela no es el equipo más caro: es **cableado bien hecho, energía protegida, Wi-Fi suficiente y alguien capacitado para administrarlo**.
+
+---
+
+## 🔗 Referencias internas
+
+- [Redes: empieza aquí](/learning-sys-admin-guides-web/networks/00-start-here/)
+- [Proyecto de red desde cero](/learning-sys-admin-guides-web/networks/06-sites/02-proyecto-de-red-desde-cero/)
+- [Cableado y medios](/learning-sys-admin-guides-web/networks/09-reference/02-cableado-y-medios/)
+- [VLAN 802.1Q](/learning-sys-admin-guides-web/networks/02-switching/01-vlans/)
+- [Rosetta de marcas](/learning-sys-admin-guides-web/networks/09-reference/01-brand-rosetta/)
+- [Segmentación de red](/learning-sys-admin-guides-web/guides/network_segmentation/)
+- [Diagnóstico de cables](/learning-sys-admin-guides-web/guides/cable_diagnostics/)
