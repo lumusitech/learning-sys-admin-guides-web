@@ -6,6 +6,7 @@ const VLAN = `${SITE_BASE}/networks/02-switching/01-vlans/`;
 const SCHOOL = `${SITE_BASE}/networks/06-sites/01-escuela-secundaria-bsas/`;
 const NETWORK_BASICS = `${SITE_BASE}/networks/01-fundamentals/01-que-es-una-red/`;
 const GLOSSARY = `${SITE_BASE}/networks/01-fundamentals/07-glosario/`;
+const BRANDS = `${SITE_BASE}/networks/07-brands/00-como-elegir-marca/`;
 
 test('la track de Redes publica el mapa de contextos', async ({ page }) => {
   await page.goto(START);
@@ -45,4 +46,15 @@ test('los fundamentos explican desde cero y el glosario expande siglas', async (
   await page.goto(GLOSSARY);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Glosario de redes');
   await expect(page.getByText('Spanning Tree Protocol', { exact: false }).first()).toBeVisible();
+});
+
+test('los perfiles de marca cubren enterprise, SMB y seguridad', async ({ page }) => {
+  await page.goto(BRANDS);
+
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Marcas de red');
+  await expect(page.getByText('Empresa / campus', { exact: true })).toBeVisible();
+  await expect(page.getByText('Casa / prosumer', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Cisco IOS-XE', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'MikroTik RouterOS 7', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Fortinet FortiOS', exact: true })).toBeVisible();
 });

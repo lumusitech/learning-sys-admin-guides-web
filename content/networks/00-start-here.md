@@ -7,9 +7,11 @@ meta:
   - label: "Método"
     value: "Concepto → estándar → diagnóstico → marca → escenario"
   - label: "Estado"
-    value: "Fundamentos + piloto VLAN y mapa de marcas"
+    value: "Fundamentos + perfiles de marca + piloto VLAN"
   - label: "Ver también"
     links:
+      - id: "networks/07-brands/00-como-elegir-marca"
+        label: "Marcas: cómo elegir"
       - id: "networks/02-switching/01-vlans"
         label: "VLAN 802.1Q multi-marca"
       - id: "networks/09-reference/01-brand-rosetta"
@@ -110,6 +112,21 @@ La track cubre las familias importantes por **sistema de administración**, no p
 
 Cada perfil declara versión, modelo de gestión, persistencia y qué se puede practicar de verdad.
 
+### Perfiles disponibles
+
+- [Marcas: cómo elegir y estudiar cada familia](/learning-sys-admin-guides-web/networks/07-brands/00-como-elegir-marca/) — mapa de contextos, criterios y TCO.
+- [Cisco IOS-XE](/learning-sys-admin-guides-web/networks/07-brands/01-cisco-ios-xe/)
+- [Aruba AOS-CX, AOS-S e Instant On](/learning-sys-admin-guides-web/networks/07-brands/02-aruba-aos/)
+- [Huawei VRP](/learning-sys-admin-guides-web/networks/07-brands/03-huawei-vrp/)
+- [Juniper Junos](/learning-sys-admin-guides-web/networks/07-brands/04-juniper-junos/)
+- [MikroTik RouterOS 7](/learning-sys-admin-guides-web/networks/07-brands/05-mikrotik-routeros/)
+- [Ubiquiti UniFi y Edge](/learning-sys-admin-guides-web/networks/07-brands/06-ubiquiti-unifi/)
+- [TP-Link Omada y JetStream](/learning-sys-admin-guides-web/networks/07-brands/07-tp-link-omada/)
+- [Fortinet FortiOS](/learning-sys-admin-guides-web/networks/07-brands/08-fortinet-fortios/)
+- [pfSense y OPNsense](/learning-sys-admin-guides-web/networks/07-brands/09-pfsense-opnsense/)
+- [SOHO y hogar](/learning-sys-admin-guides-web/networks/07-brands/10-soho-y-hogar/)
+- [Linux, OpenWrt y FRRouting](/learning-sys-admin-guides-web/networks/07-brands/11-linux-openwrt-frr/)
+
 ---
 
 ## 🧪 Práctica: qué es real y qué no
@@ -139,11 +156,12 @@ Esta entrega valida el formato y cubre la base:
 
 - este mapa de contextos y marcas;
 - la ruta de fundamentos (qué es una red, Ethernet, IP, WiFi, routing, diagnóstico y glosario);
+- los [perfiles de marca](/learning-sys-admin-guides-web/networks/07-brands/00-como-elegir-marca/);
 - la [Rosetta de marcas](/learning-sys-admin-guides-web/networks/09-reference/01-brand-rosetta/);
 - la guía [VLAN 802.1Q](/learning-sys-admin-guides-web/networks/02-switching/01-vlans/) en seis familias;
 - el escenario [PVID mal configurado](/learning-sys-admin-guides-web/scenarios/networks/01-vlan-pvid-mismatch/).
 
-El siguiente bloque son los perfiles de marca y las guías de L2/L3 con configuración por dispositivo. Data center queda para una fase posterior.
+El siguiente bloque son las guías de L2/L3 con configuración por dispositivo y los casos de casa/local. Data center queda para una fase posterior.
 
 ---
 
