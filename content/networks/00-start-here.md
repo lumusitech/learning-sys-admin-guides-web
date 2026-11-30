@@ -59,6 +59,7 @@ No todas las marcas aparecen en todos lados. Esta tabla orienta qué vas a encon
 |---|---|---|
 | **Casa / prosumer** | TP-Link, ASUS, Netgear, D-Link, Huawei, Xiaomi, Mercusys; OpenWrt; MikroTik/Ubiquiti en setups avanzados | Router WiFi, DHCP/NAT, invitados, VPN simple, mesh, repetidores |
 | **Local comercial / PYME** | TP-Link Omada, Ubiquiti UniFi, MikroTik, Aruba Instant On, Cisco Business, Zyxel, Netgear Insight, D-Link | Switch + APs + router/firewall, VLANs, PoE, WiFi de invitados, VPN sede-sede |
+| **Escuela / educación** | TP-Link Omada, Ubiquiti UniFi, MikroTik, Aruba Instant On, Cisco Business; Cisco/Aruba/Huawei en proyectos grandes | Aulas, preceptoría, dirección, Wi-Fi por perfiles, VLANs, filtrado y bajo presupuesto |
 | **Empresa / campus** | Cisco IOS-XE/Catalyst, Aruba AOS-CX/AOS-S, Huawei VRP, Juniper Junos; Fortinet/Palo Alto en el borde | Switching, routing, 802.1X, OSPF/BGP, HA, políticas, auditoría |
 | **WISP / ISP / exterior** | MikroTik, Ubiquiti airMAX/Edge, Cambium, Mimosa, Huawei | Routers de borde, CPE, QoS, VLANs por cliente, enlaces inalámbricos |
 | **Seguridad perimetral** | Fortinet FortiOS, pfSense/OPNsense, Palo Alto PAN-OS, Cisco ASA/FTD | Firewall, NAT, VPN, IPS, segmentación |
@@ -70,6 +71,7 @@ La presencia cambia por país, sector y año. Toma la tabla como **orientación*
 
 - **Casa o local chico:** empieza por fundamentos, VLAN, DHCP/NAT y WiFi de invitados. Practica con OpenWrt, pfSense o el router que tengas.
 - **PYME / retail:** suma Omada/UniFi, PoE, VLANs de voz/datos/invitados y VPN sede-sede.
+- **Escuela / educación:** suma el caso de 8 ambientes, VLANs por perfil, Wi-Fi para alumnos/docentes/invitados y proyecto desde cero.
 - **Empresa / campus:** suma OSPF, VRRP, 802.1X, LACP, QoS y automatización.
 - **WISP:** suma routing avanzado, QoS, VLAN por cliente y enlaces inalámbricos.
 - **Seguridad:** suma firewall stateful, NAT, VPN y segmentación.
@@ -102,6 +104,16 @@ Cada perfil declara versión, modelo de gestión, persistencia y qué se puede p
 - Cada lab declara su **nivel de fidelidad** y qué no se puede probar.
 
 No se simula una marca con otra y se presenta como real. FRRouting sirve para practicar protocolos y CLI estilo Cisco, no para decir que es Cisco IOS.
+
+---
+
+## 🧭 Caso de sitio: escuela secundaria
+
+El caso de Pcia. de Buenos Aires muestra cómo pasar de **un coaxil de Telered en dirección** a una red para **8 ambientes en dos plantas**, con tres niveles de inversión:
+
+- [Escuela secundaria: de un coaxil a 8 ambientes](/learning-sys-admin-guides-web/networks/06-sites/01-escuela-secundaria-bsas/);
+- [Proyecto de red desde cero](/learning-sys-admin-guides-web/networks/06-sites/02-proyecto-de-red-desde-cero/);
+- [Cableado y medios](/learning-sys-admin-guides-web/networks/09-reference/02-cableado-y-medios/).
 
 ---
 
