@@ -3,6 +3,11 @@ title: "📦 docker — Guía completa"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://docs.docker.com/reference/cli/docker/"
+        label: "Docker CLI — referencia oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/docker-compose.broken.yml`, `labs/docker-compose.docker.yml`"
   - label: "Ver escenarios relacionados"

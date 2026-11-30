@@ -3,6 +3,11 @@ title: "🔐 nftables — Guía completa"
 level: "Avanzado"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page"
+        label: "nftables — wiki oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/firewall.log`"
   - label: "Ver escenarios relacionados"

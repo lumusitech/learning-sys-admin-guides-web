@@ -14,7 +14,18 @@ const docs = defineCollection({
           label: z.string(),
           value: z.string().optional(),
           links: z
-            .array(z.object({ id: z.string(), label: z.string().optional() }))
+            .array(
+              z
+                .object({
+                  id: z.string().optional(),
+                  href: z.string().url().optional(),
+                  label: z.string().optional(),
+                  kind: z.enum(['doc', 'video', 'visual', 'rfc', 'lab']).optional(),
+                })
+                .refine((link) => Boolean(link.id) !== Boolean(link.href), {
+                  message: 'Cada enlace debe tener exactamente uno de id o href',
+                }),
+            )
             .optional(),
         }),
       )

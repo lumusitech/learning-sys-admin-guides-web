@@ -3,6 +3,11 @@ title: "📡 tcpdump — Guía completa"
 level: "Avanzado"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://www.tcpdump.org/manpages/tcpdump.1.html"
+        label: "tcpdump(1) — manual oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/tcpdump.txt`"
   - label: "Ver escenarios relacionados"

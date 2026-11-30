@@ -3,6 +3,11 @@ title: "🌐 ip y ss — Guía completa de redes"
 level: "Básico"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://man7.org/linux/man-pages/man8/ip.8.html"
+        label: "ip(8) — Linux manual"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Sistema en vivo"
   - label: "Ver escenarios relacionados"

@@ -3,6 +3,11 @@ title: "🔐 certbot — Guía completa"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://eff-certbot.readthedocs.io/en/stable/"
+        label: "Certbot — documentación oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/docker-compose.tls.yml`"
   - label: "Ver escenarios relacionados"
