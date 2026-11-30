@@ -37,6 +37,7 @@ const CONTENT_DIR = path.resolve('content');
 
 const SECTION_LABELS = {
   guides: 'Guías',
+  networks: 'Redes',
   scenarios: 'Escenarios',
   concepts: 'Conceptos',
   reference: 'Referencias',

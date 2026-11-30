@@ -23,6 +23,7 @@ export interface NavGroup {
 
 export const SECTION_LABELS: Record<string, string> = {
   guides: 'Guías',
+  networks: 'Redes',
   scenarios: 'Escenarios',
   concepts: 'Conceptos',
   reference: 'Referencias',
@@ -34,7 +35,7 @@ export function sectionLabel(section: string): string {
   return SECTION_LABELS[section] ?? section;
 }
 
-const SECTION_ORDER = ['guides', 'scenarios', 'concepts', 'reference', 'labs'];
+const SECTION_ORDER = ['guides', 'networks', 'scenarios', 'concepts', 'reference', 'labs'];
 
 /** Construye la ruta pública de una entrada del content collection. */
 export function route(id: string): string {

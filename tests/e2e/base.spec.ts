@@ -27,6 +27,7 @@ test('la portada muestra las tarjetas de sección', async ({ page }) => {
   await page.goto(HOME);
 
   await expect(page.getByRole('heading', { name: 'Guías' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Redes' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Escenarios' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Referencias' })).toBeVisible();
 
