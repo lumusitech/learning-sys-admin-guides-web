@@ -23,6 +23,10 @@ meta:
 
 # 🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 12 espacios
 
+:::callout{state=warning}
+Este caso es **didáctico**. En una escuela real, la red, el cableado y la electricidad pueden estar bajo un proyecto del Estado, del consejo escolar o de arquitectos. No modifiques nada sin autorización escrita y sin coordinar con quien lleva la obra. El objetivo aquí es aprender a decidir, no intervenir un establecimiento ajeno.
+:::
+
 ---
 
 ## 🎯 El problema real
