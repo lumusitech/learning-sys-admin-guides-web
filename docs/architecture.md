@@ -15,7 +15,7 @@ añadir documentos sin reconstruir el contexto.
 
 ```
 content/                 Markdown fuente (colección `docs`)
-  guides/ scenarios/ concepts/ reference/ labs/
+  guides/ networks/ scenarios/ concepts/ reference/ labs/
 
 src/
   content.config.ts      Esquema del frontmatter (title, section, level, meta…)

@@ -6,7 +6,7 @@
  * frontmatter en `docs/guide-template.md`.
  */
 
-export const SECTIONS = ['guides', 'scenarios', 'concepts', 'reference', 'labs'];
+export const SECTIONS = ['guides', 'networks', 'scenarios', 'concepts', 'reference', 'labs'];
 
 export const LEVELS = ['Básico', 'Intermedio', 'Avanzado'];
 
