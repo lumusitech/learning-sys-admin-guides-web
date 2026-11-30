@@ -117,6 +117,66 @@ Comparación práctica:
 No resuelvas la falta de tomas en las aulas con alargues o extensiones eléctricas. Además del riesgo, un alargue atravesando un aula es un punto de falla y un problema de seguridad. Para este caso, la energía debe viajar por el mismo Ethernet con PoE o quedar en el rack.
 :::
 
+### Cómo funciona un inyector PoE
+
+Un inyector PoE es un pequeño adaptador que se pone **del lado del switch**, no en el aula:
+
+```text
+[Switch básico]
+   │ Ethernet
+   ▼
+[Inyector PoE] ── enchufe 220 V (en el rack)
+   │ Ethernet + energía
+   ▼
+[Cable largo hasta el aula]
+   │
+   ▼
+[AP PoE]  (sin fuente propia)
+```
+
+- Necesitas **un inyector por AP**.
+- El inyector toma Ethernet del switch y le suma energía; el AP recibe ambas por el mismo cable.
+- La toma de 220 V queda en el rack, junto al switch y la UPS, no en el aula.
+- Debe coincidir con el AP: **802.3af** (hasta 15,4 W) o **802.3at** (hasta 30 W). Si el AP es PoE pasivo de 24 V, usa el inyector del fabricante.
+- Un inyector **no da VLAN ni segmentación**; solo alimenta.
+- Si el AP no es PoE, un inyector solo no sirve: necesitarías un **splitter PoE** en el AP para convertir a 5/12 V. Funciona sin toma en el aula, pero agrega un dispositivo, conversión de voltaje y otro punto de falla.
+
+**Si hay tomas en el lugar donde va el AP**, el AP más simple con fuente propia puede ser más barato. Pero si la toma queda abajo y el AP va en el techo, el cableado eléctrico o el alargue vuelven a ser el problema. En aulas sin tomas, el AP PoE es la opción correcta.
+
+### Prueba piloto: 3 APs antes de comprar 10
+
+No compres el despliegue completo de una vez. Haz una prueba con:
+
+- **1 AP en sala de profesores** (zona de mayor uso docente).
+- **1 AP en vicedirección** (el caso crítico por el hormigón).
+- **1 AP en un aula del fondo** (la peor cobertura).
+
+Para la prueba alcanza con:
+
+- un switch básico de **8 puertos**;
+- 3 tiradas de Cat5e;
+- 3 APs en modo AP;
+- 3 inyectores PoE si los APs son PoE y no hay tomas;
+- el router de Telered como único DHCP.
+
+Mediciones que importan:
+
+1. señal y velocidad en el aula, no solo en el pasillo;
+2. roaming entre APs (si el equipo cambia solo);
+3. cantidad de clientes simultáneos;
+4. SSID de docentes y de estudiantes con claves distintas;
+5. aislamiento de clientes en el SSID de estudiantes;
+6. estabilidad durante una clase completa.
+
+Si el AP de prueba no soporta **dos SSID**, no fuerces la compra de otro modelo solo por eso: se puede iniciar con un SSID de docentes y retirar el de estudiantes. Dos SSID no requieren switch administrable; solo un AP que los soporte.
+
+| Fase | APs | Switch | Energía |
+|---|---:|---|---|
+| **Piloto** | 3 | 8 puertos básico | 3 inyectores PoE o 3 tomas si los APs no son PoE |
+| **Final** | 8–10 | 16 puertos | Switch PoE o 8–10 inyectores |
+
+La prueba no es un gasto perdido: los 3 APs y el switch de 8 puertos se reutilizan o se revenden; el cable de las 3 tiradas queda instalado.
+
 ### Cable: 300 m y 12 tiradas
 
 300 m alcanzan **solo si las tiradas son cortas y no desperdicias cable**. Hagamos un cálculo conservador desde el switch en dirección:
@@ -143,7 +203,7 @@ Con un switch **no administrable** no hay VLAN real. Lo máximo razonable es:
 - Los alumnos no deben ver la LAN administrativa ni las impresoras.
 - Cambiar la clave del router de Telered, desactivar WPS y administración remota.
 
-Dos SSID no separan tráfico por sí solos: si el AP no tiene aislamiento de clientes, todos siguen en la misma LAN. Verifícalo antes de prometer “segmentación”.
+Dos SSID no separan tráfico por sí solos: si el AP no tiene aislamiento de clientes, todos siguen en la misma LAN. Verifícalo antes de prometer “segmentación”. Dos SSID **no requieren comprar un switch administrable**; el requisito es que el AP los soporte. Si el AP básico solo permite uno, empieza con el SSID de docentes y retira el de estudiantes.
 
 Para separar de verdad hacen falta **VLAN + switch administrable + router/firewall con reglas**. Eso ya no entra en este presupuesto; no lo prometas como “segmentación” si solo hay dos SSIDs.
 
@@ -164,8 +224,8 @@ Los 70.000 + 20.000 por AP **no cubren** el switch, el PoE, la UPS, los conector
 
 ### Recomendación para esta escuela
 
-1. **Compra 1–2 APs de prueba** (5 GHz, PoE si es posible) y mide en vicedirección, biblioteca y un aula del fondo. La medición decide el número final.
-2. **Switch de 16 puertos** en dirección; si los APs son PoE, switch PoE; si no, switch básico + inyectores.
+1. **Compra 3 APs para el piloto** (5 GHz, PoE si es posible): profesores, vicedirección y un aula del fondo. La medición decide el número final.
+2. **Switch de 8 puertos** para el piloto y **16 puertos** para el final; si los APs son PoE, PoE; si no, básico + inyectores.
 3. **8–10 APs** como punto de partida, no 12; reserva 2 para agregar después.
 4. **UPS** para router, switch e inyectores; sin energía, no hay WiFi.
 5. **Patio**: AP outdoor o bajo alero con cable exterior; si no hay presupuesto, déjalo para la segunda fase.
