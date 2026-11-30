@@ -4,6 +4,8 @@ import { SITE_BASE } from '../../src/lib/site.mjs';
 const START = `${SITE_BASE}/networks/00-start-here/`;
 const VLAN = `${SITE_BASE}/networks/02-switching/01-vlans/`;
 const SCHOOL = `${SITE_BASE}/networks/06-sites/01-escuela-secundaria-bsas/`;
+const NETWORK_BASICS = `${SITE_BASE}/networks/01-fundamentals/01-que-es-una-red/`;
+const GLOSSARY = `${SITE_BASE}/networks/01-fundamentals/07-glosario/`;
 
 test('la track de Redes publica el mapa de contextos', async ({ page }) => {
   await page.goto(START);
@@ -32,4 +34,15 @@ test('el caso de escuela cubre el punto de partida y los niveles', async ({ page
   await expect(page.getByRole('heading', { name: /El coaxil de Telered/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Parche temporal/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Lo mejor de lo mejor/ })).toBeVisible();
+});
+
+test('los fundamentos explican desde cero y el glosario expande siglas', async ({ page }) => {
+  await page.goto(NETWORK_BASICS);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Qué es una red');
+  await expect(page.getByRole('heading', { name: /Vocabulario mínimo/ })).toBeVisible();
+  await expect(page.getByText('PDU', { exact: true }).first()).toBeVisible();
+
+  await page.goto(GLOSSARY);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Glosario de redes');
+  await expect(page.getByText('Spanning Tree Protocol', { exact: false }).first()).toBeVisible();
 });

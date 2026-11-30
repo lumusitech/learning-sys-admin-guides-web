@@ -7,7 +7,7 @@ meta:
   - label: "Método"
     value: "Concepto → estándar → diagnóstico → marca → escenario"
   - label: "Estado"
-    value: "Piloto de la track: VLAN 802.1Q y mapa de marcas"
+    value: "Fundamentos + piloto VLAN y mapa de marcas"
   - label: "Ver también"
     links:
       - id: "networks/02-switching/01-vlans"
@@ -79,6 +79,22 @@ La presencia cambia por país, sector y año. Toma la tabla como **orientación*
 
 ---
 
+## 🗺️ Ruta de fundamentos
+
+La track no asume que ya sabes una sigla. Si empiezas desde cero, sigue este orden:
+
+1. [Qué es una red](/learning-sys-admin-guides-web/networks/01-fundamentals/01-que-es-una-red/) — capas, MAC/IP, paquetes, latencia y dominios.
+2. [Ethernet y medios](/learning-sys-admin-guides-web/networks/01-fundamentals/02-ethernet-y-medios/) — tramas, cables, fibra, PoE, errores.
+3. [IP, máscaras y servicios](/learning-sys-admin-guides-web/networks/01-fundamentals/03-ip-y-servicios/) — subredes, DHCP, DNS, NAT, ARP.
+4. [WiFi](/learning-sys-admin-guides-web/networks/01-fundamentals/04-wifi/) — radio, canales, SSID, seguridad, roaming.
+5. [Routing y firewall](/learning-sys-admin-guides-web/networks/01-fundamentals/05-routing-y-firewall/) — rutas, OSPF, NAT, zonas y VPN.
+6. [Diagnóstico y operación](/learning-sys-admin-guides-web/networks/01-fundamentals/06-diagnostico-y-operacion/) — método, herramientas, evidencias y cambios.
+7. [Glosario](/learning-sys-admin-guides-web/networks/01-fundamentals/07-glosario/) — cada sigla expandida.
+
+Después de los fundamentos, la [guía de VLAN](/learning-sys-admin-guides-web/networks/02-switching/01-vlans/) aplica los conceptos en seis marcas, y la [Rosetta](/learning-sys-admin-guides-web/networks/09-reference/01-brand-rosetta/) traduce la semántica entre fabricantes.
+
+---
+
 ## 🔐 Cobertura de marcas
 
 La track cubre las familias importantes por **sistema de administración**, no por modelo comercial:
@@ -117,16 +133,17 @@ El caso de Pcia. de Buenos Aires muestra cómo pasar de **un coaxil de Telered e
 
 ---
 
-## 📋 Estado del piloto
+## 📋 Estado de la track
 
-Esta primera entrega valida el formato con:
+Esta entrega valida el formato y cubre la base:
 
 - este mapa de contextos y marcas;
+- la ruta de fundamentos (qué es una red, Ethernet, IP, WiFi, routing, diagnóstico y glosario);
 - la [Rosetta de marcas](/learning-sys-admin-guides-web/networks/09-reference/01-brand-rosetta/);
 - la guía [VLAN 802.1Q](/learning-sys-admin-guides-web/networks/02-switching/01-vlans/) en seis familias;
 - el escenario [PVID mal configurado](/learning-sys-admin-guides-web/scenarios/networks/01-vlan-pvid-mismatch/).
 
-Si el formato funciona en móvil, búsqueda y estudio, se migra el resto por dominios: fundamentos, L2, L3/firewall, wireless/operación, escenarios y labs. Data center queda para una fase posterior.
+El siguiente bloque son los perfiles de marca y las guías de L2/L3 con configuración por dispositivo. Data center queda para una fase posterior.
 
 ---
 
@@ -143,6 +160,8 @@ Si el formato funciona en móvil, búsqueda y estudio, se migra el resto por dom
 
 ## 🔗 Referencias internas
 
+- [Fundamentos: qué es una red](/learning-sys-admin-guides-web/networks/01-fundamentals/01-que-es-una-red/)
+- [Fundamentos: glosario](/learning-sys-admin-guides-web/networks/01-fundamentals/07-glosario/)
 - [VLAN 802.1Q: concepto y marcas](/learning-sys-admin-guides-web/networks/02-switching/01-vlans/)
 - [Rosetta de marcas](/learning-sys-admin-guides-web/networks/09-reference/01-brand-rosetta/)
 - [Escenario: PVID mal configurado](/learning-sys-admin-guides-web/scenarios/networks/01-vlan-pvid-mismatch/)
