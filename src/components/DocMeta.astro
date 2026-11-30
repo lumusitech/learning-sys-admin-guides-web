@@ -10,10 +10,35 @@ import { inlineMarkdown } from '../lib/inline-markdown';
  * markdown no necesita conocer la base del sitio.
  */
 
+export type MetaLink = {
+  id?: string;
+  href?: string;
+  label?: string;
+  kind?: 'doc' | 'video' | 'visual' | 'rfc' | 'lab';
+};
+
 export interface MetaRow {
   label: string;
   value?: string;
-  links?: Array<{ id: string; label?: string }>;
+  links?: MetaLink[];
+}
+
+const KIND_LABELS: Record<NonNullable<MetaLink['kind']>, string> = {
+  doc: 'doc',
+  video: 'video',
+  visual: 'visual',
+  rfc: 'RFC',
+  lab: 'lab',
+};
+
+function externalLabel(link: MetaLink): string {
+  if (link.label) return link.label;
+  if (!link.href) return '';
+  try {
+    return new URL(link.href).hostname;
+  } catch {
+    return link.href;
+  }
 }
 
 interface Props {
@@ -35,7 +60,24 @@ const { rows = [] } = Astro.props;
               <span class="doc-meta-links">
                 {(row.links ?? []).map((link, index, all) => (
                   <>
-                    <a href={route(link.id)}>{link.label ?? link.id}</a>
+                    {link.href ? (
+                      <a
+                        class="doc-meta-ext"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {externalLabel(link)}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : link.id ? (
+                      <a href={route(link.id)}>{link.label ?? link.id}</a>
+                    ) : null}
+                    {link.kind ? (
+                      <span class="doc-meta-kind" data-kind={link.kind}>
+                        {KIND_LABELS[link.kind]}
+                      </span>
+                    ) : null}
                     {index < all.length - 1 ? <span aria-hidden="true">, </span> : null}
                   </>
                 ))}
@@ -78,6 +120,31 @@ const { rows = [] } = Astro.props;
     color: var(--c-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  .doc-meta-ext span[aria-hidden='true'] {
+    margin-left: 0.15em;
+    font-size: 0.8em;
+    opacity: 0.75;
+  }
+
+  .doc-meta-kind {
+    display: inline-block;
+    padding: 0.02rem 0.28rem;
+    border: 1px solid var(--c-line);
+    border-radius: 999px;
+    background-color: var(--c-surface-2);
+    color: var(--c-muted);
+    font-size: 0.68rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    vertical-align: 0.05em;
+  }
+
+  .doc-meta-kind[data-kind='rfc'] {
+    color: var(--c-accent);
+    border-color: var(--c-accent);
   }
 
   .doc-meta code {

@@ -3,6 +3,11 @@ title: "⚙️ systemd — Guía completa"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://www.freedesktop.org/software/systemd/man/latest/systemd.html"
+        label: "systemd — manual oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Sistema en vivo"
   - label: "Ver escenarios relacionados"

@@ -3,6 +3,11 @@ title: "🔐 iptables — Guía completa"
 level: "Avanzado"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://www.netfilter.org/documentation/"
+        label: "netfilter/iptables — documentación"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/firewall.log`"
   - label: "Ver escenarios relacionados"

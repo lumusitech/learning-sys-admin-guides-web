@@ -3,6 +3,11 @@ title: "⚙️ systemd y journalctl — Guía completa"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+        label: "journalctl — manual oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Sistema en vivo"
   - label: "Ver escenarios relacionados"

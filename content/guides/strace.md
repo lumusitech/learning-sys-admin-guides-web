@@ -3,6 +3,11 @@ title: "🛠️ strace — Guía completa"
 level: "Avanzado"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://man7.org/linux/man-pages/man1/strace.1.html"
+        label: "strace(1) — Linux manual"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Sistema en vivo"
   - label: "Ver escenarios relacionados"

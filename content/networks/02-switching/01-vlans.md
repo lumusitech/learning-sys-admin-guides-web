@@ -345,12 +345,12 @@ Si falla el DHCP, no empieces por el servidor DHCP: confirma primero que la tram
 
 ## 🔗 Fuentes y versiones
 
-- Cisco: guías de configuración de Catalyst y comandos `switchport`/`show vlan`.
-- MikroTik: documentación de Bridge VLAN Filtering y VLAN interfaces.
-- Aruba: AOS-CX VLANs y trunks; AOS-S como familia separada.
-- Ubiquiti: UniFi Network, redes y perfiles de switch.
-- TP-Link: Omada LAN/switch port profiles y JetStream CLI.
-- Linux: `ip-link(8)`, `bridge(8)` y Documentación del kernel sobre VLAN.
+- Cisco: [guías de configuración de Catalyst](https://www.cisco.com/c/en/us/support/switches/catalyst-9200-series-switches/series.html) y comandos `switchport`/`show vlan`.
+- MikroTik: [documentación de Bridge VLAN Filtering y VLAN interfaces](https://help.mikrotik.com/docs/).
+- Aruba: [AOS-CX VLANs y trunks](https://www.arubanetworks.com/techdocs/); AOS-S como familia separada.
+- Ubiquiti: [UniFi Network, redes y perfiles de switch](https://help.ui.com/hc/en-us).
+- TP-Link: [Omada LAN/switch port profiles y JetStream CLI](https://www.tp-link.com/support/).
+- Linux: [`ip-link(8)`](https://man7.org/linux/man-pages/man8/ip-link.8.html), [`bridge(8)`](https://man7.org/linux/man-pages/man8/bridge.8.html) y [documentación del kernel sobre VLAN](https://www.kernel.org/doc/html/latest/networking/vlan.html).
 
 **Estado del documento:** piloto técnico. Los comandos están contrastados con documentación oficial; la práctica multi-marca en laboratorio queda pendiente para la fase de labs. Si una versión cambia la sintaxis, prevalece la documentación del fabricante.
 

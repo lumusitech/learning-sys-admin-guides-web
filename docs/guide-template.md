@@ -32,6 +32,12 @@ meta:
   #   links:
   #     - id: "scenarios/system/01-..."
   #       label: "system/01-..."
+  # Para recursos externos, usa href + kind (doc | video | visual | rfc | lab):
+  # - label: "Fuentes"
+  #   links:
+  #     - href: "https://ejemplo.com/documentacion"
+  #       label: "Documentación oficial"
+  #       kind: "doc"
 ---
 
 # ⚡ nombre — Qué resuelve en una frase

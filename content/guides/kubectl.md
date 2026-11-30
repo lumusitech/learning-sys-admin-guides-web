@@ -3,6 +3,11 @@ title: "🔍 kubectl — Guía completa de diagnóstico"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://kubernetes.io/docs/reference/kubectl/"
+        label: "kubectl — referencia oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/docker-compose.k8s.yml`"
 ---

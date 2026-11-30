@@ -3,6 +3,11 @@ title: "🌐 nginx — Guía completa"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://nginx.org/en/docs/"
+        label: "nginx — documentación oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/nginx_access.log`"
   - label: "Ver escenarios relacionados"

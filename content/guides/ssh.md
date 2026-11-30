@@ -3,6 +3,11 @@ title: "🔐 SSH — Guía completa de administración remota"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://www.openssh.com/manual.html"
+        label: "OpenSSH — manuales oficiales"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Contenedores Docker (`ssh-hardened`, `ssh-weak`)"
   - label: "Ver escenarios relacionados"

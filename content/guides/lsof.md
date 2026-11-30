@@ -3,6 +3,11 @@ title: "🛠️ lsof — Guía completa"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://man7.org/linux/man-pages/man8/lsof.8.html"
+        label: "lsof(8) — Linux manual"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Sistema en vivo"
   - label: "Ver escenarios relacionados"

@@ -3,6 +3,11 @@ title: "📦 Contenedores efímeros de diagnóstico — Guía completa"
 level: "Básico"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://docs.docker.com/reference/cli/docker/container/exec/"
+        label: "docker exec — referencia oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "Docker instalado en el host"
   - label: "Ver escenarios relacionados"

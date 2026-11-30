@@ -3,6 +3,11 @@ title: "🔐 openssl — Guía completa de diagnóstico TLS"
 level: "Intermedio"
 section: "guides"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://docs.openssl.org/master/man1/openssl/"
+        label: "OpenSSL — referencia oficial"
+        kind: "doc"
   - label: "Archivos de práctica"
     value: "`labs/docker-compose.tls.yml`"
   - label: "Ver escenarios relacionados"

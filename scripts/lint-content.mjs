@@ -191,6 +191,21 @@ for (const doc of docs) {
       reportMissing(`${doc.file} (meta)`, target);
     }
   }
+
+  // Enlaces externos declarados en `meta[].links[].href`.
+  for (const match of doc.yaml.matchAll(/^\s*-\s*href:\s*"([^"]+)"/gm)) {
+    const href = match[1];
+    let url;
+    try {
+      url = new URL(href);
+    } catch {
+      fail(`${doc.file}: meta link externo inválido (${href}).`);
+      continue;
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      fail(`${doc.file}: meta link externo debe usar http(s) (${href}).`);
+    }
+  }
 }
 
 /* ---------------------------------------------------------------- */

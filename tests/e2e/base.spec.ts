@@ -200,3 +200,13 @@ test('no hay errores de consola en las páginas visitadas', async ({ page }) => 
 
   expect(errors).toEqual([]);
 });
+
+test('los recursos externos de DocMeta abren en pestaña nueva', async ({ page }) => {
+  await page.goto(`${SITE_BASE}/guides/ip_ss/`);
+
+  const external = page.locator('a.doc-meta-ext').first();
+  await expect(external).toBeVisible();
+  await expect(external).toHaveAttribute('target', '_blank');
+  await expect(external).toHaveAttribute('rel', /noopener/);
+  await expect(external).toHaveAttribute('href', /^https:\/\//);
+});

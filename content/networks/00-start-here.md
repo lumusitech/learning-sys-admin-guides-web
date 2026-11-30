@@ -2,6 +2,14 @@
 title: "🧭 Redes: empieza aquí"
 section: "networks"
 meta:
+  - label: "Fuentes"
+    links:
+      - href: "https://standards.ieee.org/ieee/802.1Q/10323/"
+        label: "IEEE 802.1Q — estándar de VLAN"
+        kind: "doc"
+      - href: "https://www.rfc-editor.org/rfc/rfc2131"
+        label: "RFC 2131 — DHCP"
+        kind: "rfc"
   - label: "Alcance"
     value: "Campus, empresa, comercio, casa, WISP y seguridad perimetral"
   - label: "Método"
