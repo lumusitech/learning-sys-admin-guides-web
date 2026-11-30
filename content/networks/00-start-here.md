@@ -71,7 +71,7 @@ La presencia cambia por país, sector y año. Toma la tabla como **orientación*
 
 - **Casa o local chico:** empieza por fundamentos, VLAN, DHCP/NAT y WiFi de invitados. Practica con OpenWrt, pfSense o el router que tengas.
 - **PYME / retail:** suma Omada/UniFi, PoE, VLANs de voz/datos/invitados y VPN sede-sede.
-- **Escuela / educación:** suma el caso de 8 ambientes, VLANs por perfil, Wi-Fi para alumnos/docentes/invitados y proyecto desde cero.
+- **Escuela / educación:** suma el caso de 12 espacios, VLANs por perfil, Wi-Fi para alumnos/docentes/invitados y proyecto desde cero.
 - **Empresa / campus:** suma OSPF, VRRP, 802.1X, LACP, QoS y automatización.
 - **WISP:** suma routing avanzado, QoS, VLAN por cliente y enlaces inalámbricos.
 - **Seguridad:** suma firewall stateful, NAT, VPN y segmentación.
@@ -109,9 +109,9 @@ No se simula una marca con otra y se presenta como real. FRRouting sirve para pr
 
 ## 🧭 Caso de sitio: escuela secundaria
 
-El caso de Pcia. de Buenos Aires muestra cómo pasar de **un coaxil de Telered en dirección** a una red para **8 ambientes en dos plantas**, con tres niveles de inversión:
+El caso de Pcia. de Buenos Aires muestra cómo pasar de **un coaxil de Telered en dirección** a una red para **12 espacios en dos plantas**, con tres niveles de inversión:
 
-- [Escuela secundaria: de un coaxil a 8 ambientes](/learning-sys-admin-guides-web/networks/06-sites/01-escuela-secundaria-bsas/);
+- [Escuela secundaria: de un coaxil a 12 espacios](/learning-sys-admin-guides-web/networks/06-sites/01-escuela-secundaria-bsas/);
 - [Proyecto de red desde cero](/learning-sys-admin-guides-web/networks/06-sites/02-proyecto-de-red-desde-cero/);
 - [Cableado y medios](/learning-sys-admin-guides-web/networks/09-reference/02-cableado-y-medios/).
 

@@ -1,10 +1,10 @@
 ---
-title: "🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 8 ambientes"
+title: "🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 12 espacios"
 level: "Avanzado"
 section: "networks"
 meta:
   - label: "Contexto"
-    value: "Escuela secundaria, Pcia. de Buenos Aires; 2 plantas; 8 ambientes"
+    value: "Escuela secundaria, Pcia. de Buenos Aires; 2 plantas; 12 espacios"
   - label: "Punto de partida"
     value: "Internet Telered por coaxil en dirección; 70% con conexión, 30% sin instalar"
   - label: "Objetivo"
@@ -21,25 +21,156 @@ meta:
         label: "VLAN 802.1Q"
 ---
 
-# 🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 8 ambientes
+# 🧭 Caso real: escuela secundaria de Pcia. de Buenos Aires — de un coaxil a 12 espacios
 
 ---
 
 ## 🎯 El problema real
 
-Una escuela secundaria de la Provincia de Buenos Aires tiene internet de **Telered por coaxil** en la dirección. El edificio tiene **planta baja y planta alta**, y unos **8 ambientes** que necesitan red:
+Una escuela secundaria de la Provincia de Buenos Aires tiene internet de **Telered por coaxil** en la dirección. El edificio tiene **planta baja y planta alta**, y unos **12 espacios** que necesitan red:
 
-- dirección;
-- vicedirección;
-- preceptoría;
-- cuatro aulas;
-- biblioteca.
+- **Planta baja:** dirección (donde está el router de Telered), vicedirección, sala de profesores/preceptoría y 3 aulas.
+- **Planta alta:** 3 aulas, biblioteca y preceptoría.
+- **Exterior:** 1 patio.
 
 En el relevamiento que motivó esta guía, alrededor del **70%** de las escuelas tiene alguna conexión y el **30%** todavía no la tiene instalada, o la consigue como puede a través de un ISP. El problema no es solo “llevar internet”: es que el coaxil llega a un punto y no se puede ramificar por el edificio como si fuera una instalación eléctrica.
 
 La pregunta correcta no es “¿qué router compro?”, sino:
 
-> ¿Cómo convierto una única entrada WAN en una red LAN segmentada, administrable y segura para 8 ambientes, sin gastar de más y sin dejar una bomba de tiempo?
+> ¿Cómo convierto una única entrada WAN en una red LAN segmentada, administrable y segura para 12 espacios, sin gastar de más y sin dejar una bomba de tiempo?
+
+---
+
+## 🧪 La variante que se está evaluando: WiFi-only con presupuesto acotado
+
+La red completa que se describe más abajo es el ideal si hay obra y presupuesto. En esta escuela el objetivo real es más acotado:
+
+- **300 m de Cat5e** por unos **70.000 ARS**.
+- **Unos 20.000 ARS por AP**, sin comprar switches administrables, router nuevo ni firewall.
+- **Sin tomas de corriente en las aulas**.
+- **Sin bocas Ethernet** para alumnos: solo WiFi.
+- **Como máximo**, separar docentes de estudiantes.
+
+Eso no es “una red completa”: es una **red de distribución WiFi** montada en estrella sobre el router de Telered. Bien hecha, puede dar un servicio decente; mal hecha, termina en 12 repetidores que se pisan entre sí.
+
+### Topología mínima que sí funciona
+
+```text
+Internet
+  │ coaxil
+  ▼
+[Router Telered]  (se queda donde está; no se mueve el coaxil)
+  │ Ethernet
+  ▼
+[Switch 16 puertos]  (en dirección, con UPS y tomacorriente)
+  ├── AP PB dirección / vicedirección
+  ├── AP PB sala de profesores / preceptoría
+  ├── AP PB aulas 1–3
+  ├── AP PA aulas 4–6
+  ├── AP PA biblioteca / preceptoría
+  └── AP patio
+```
+
+Reglas:
+
+1. **Un solo router y un solo DHCP**: el de Telered.
+2. El switch es **no administrable** si no hay VLAN; solo reparte la LAN.
+3. Cada AP va en **modo AP** (bridge), no en modo router/repetidor; DHCP del AP apagado.
+4. Cada AP tiene **IP fija fuera del pool DHCP** y queda etiquetado.
+5. Todos los cables salen del switch en **estrella**; no se cuelga un AP de otro por WiFi.
+6. El switch y los inyectores/PoE van en dirección, con **UPS**.
+
+### ¿Cuántos APs hacen falta?
+
+No son 12 ambientes = 12 APs automáticamente. En un edificio de hormigón, la cantidad se decide midiendo, no adivinando.
+
+| Zona | Espacios | APs previstos | Nota |
+|---|---|---|---|
+| PB | Dirección, vicedirección, sala de profesores/preceptoría, 3 aulas | 4–5 | El router puede cubrir dirección; vicedirección necesita AP por el hormigón |
+| PA | 3 aulas, biblioteca, preceptoría | 3–4 | Priorizar biblioteca y preceptoría; aulas según medición |
+| Exterior | Patio | 1 | Outdoor o AP bajo alero; cable exterior |
+| **Total** | **12 espacios** | **8–10 APs** | 12 solo si la medición demuestra que hace falta |
+
+Si los APs son de **2,4 GHz solamente**, poner 12 en dos plantas es contraproducente: se pisan y bajan la velocidad de todos. Conviene **menos APs, 5 GHz, potencia media/baja y canales 1/6/11**. Si el AP de 20.000 ARS es 2,4 GHz básico, compra dos de prueba antes de comprar doce.
+
+### PoE: la respuesta corta
+
+**Sí, un switch PoE puede alimentar los APs sin enchufar nada en las aulas, pero solo si los APs aceptan PoE.**
+
+- Si el AP es **802.3af/at**: un switch PoE o un inyector PoE en el rack le lleva datos y energía por el mismo cable. Es la solución limpia para aulas sin tomas.
+- Si el AP **no** es PoE: el switch PoE no sirve; necesitas inyector + splitter PoE, o una toma de corriente en el aula. Un splitter agrega un dispositivo y un punto de falla.
+- Si el AP es **PoE pasivo** (24 V, típico de MikroTik/Ubiquiti): usa el inyector del fabricante; no lo mezcles con 802.3af/at.
+- **Presupuesto PoE:** suma el consumo de los APs (por ejemplo, 8–12 APs × 6–10 W = 50–120 W) y compra un switch con presupuesto PoE suficiente. Un switch de 16 puertos “PoE” con 60 W no alimenta 12 APs.
+
+Comparación práctica:
+
+| Opción | Costo | Ventaja | Desventaja |
+|---|---|---|---|
+| Switch PoE 16 puertos | Más caro | Un cable por AP, ordenado, UPS central | Hay que comprar APs PoE |
+| Switch básico + inyectores PoE | Más barato | Sirve con APs PoE y switch barato | 8–12 inyectores, tomas y cables en el rack |
+| Switch básico + fuentes en aula | El más barato | APs no PoE | Necesita tomas en aulas; no es el caso |
+| PoE pasivo | Barato | Común en MikroTik/Ubiquiti | No estándar; no mezclar marcas |
+
+**Conclusión:** no compres un switch PoE “por si acaso”. Primero confirma el modelo exacto del AP y si su puerto es 802.3af/at. Si es PoE, el switch PoE es la mejor inversión; si no, el switch PoE no resuelve el problema.
+
+:::callout{state=warning}
+No resuelvas la falta de tomas en las aulas con alargues o extensiones eléctricas. Además del riesgo, un alargue atravesando un aula es un punto de falla y un problema de seguridad. Para este caso, la energía debe viajar por el mismo Ethernet con PoE o quedar en el rack.
+:::
+
+### Cable: 300 m y 12 tiradas
+
+300 m alcanzan **solo si las tiradas son cortas y no desperdicias cable**. Hagamos un cálculo conservador desde el switch en dirección:
+
+| Tramo | Tiradas | Largo estimado |
+|---|---:|---:|
+| PB: vice, profesores, 3 aulas, patio | 6 | 6 × 15 m = 90 m |
+| PA: 3 aulas, biblioteca, preceptoría | 5 | 5 × 25 m = 125 m |
+| Vertical y acometidas | — | 30 m |
+| **Subtotal** | **11** | **245 m** |
+| Holgura 15–20% | — | **37–49 m** |
+| **Total** | | **282–294 m** |
+
+Está **al límite**. Si una tirada mide 35 m, si el patio necesita 40 m o si dejas 3 m de servicio en cada extremo, te quedas corto. Compra una caja de **305 m** y ten previsto un segundo tramo de 100 m. No uses el cable interior para el patio: para exterior hace falta cubierta UV/LLDPE, gel o caño estanco.
+
+Cat5e es suficiente para APs de 1 GbE y tramos < 100 m. Exige **cobre sólido 100%** (no CCA) y terminaciones en keystone/patch panel; no crimpes cable sólido directo.
+
+### Segmentación docentes/estudiantes con switch básico
+
+Con un switch **no administrable** no hay VLAN real. Lo máximo razonable es:
+
+- SSID `ESCUELA-DOCENTES` con WPA2/WPA3 y clave propia.
+- SSID `ESCUELA-ALUMNOS` o `INVITADOS` con **aislamiento de clientes** y límite de ancho de banda, si el AP lo soporta.
+- Los alumnos no deben ver la LAN administrativa ni las impresoras.
+- Cambiar la clave del router de Telered, desactivar WPS y administración remota.
+
+Dos SSID no separan tráfico por sí solos: si el AP no tiene aislamiento de clientes, todos siguen en la misma LAN. Verifícalo antes de prometer “segmentación”.
+
+Para separar de verdad hacen falta **VLAN + switch administrable + router/firewall con reglas**. Eso ya no entra en este presupuesto; no lo prometas como “segmentación” si solo hay dos SSIDs.
+
+### Presupuesto realista (orden de magnitud)
+
+| Ítem | Cálculo con tus datos | ARS |
+|---|---|---:|
+| Cable Cat5e 300 m | proveedor | 70.000 |
+| APs | 8–12 × 20.000 | 160.000–240.000 |
+| Switch 16 puertos básico | 1 unidad | 30.000–70.000 |
+| PoE | switch PoE o 8–12 inyectores | variable; sumar |
+| UPS | switch + router + inyectores | 60.000–120.000 |
+| Conectores, keystones, cajas, tester | material | 20.000–50.000 |
+| Canalización/mano de obra | variable | a cotizar |
+| **Base sin PoE ni obra** | cable + APs + switch + UPS + material | **340.000–550.000** |
+
+Los 70.000 + 20.000 por AP **no cubren** el switch, el PoE, la UPS, los conectores ni la instalación. Si el presupuesto es fijo, la palanca más grande es **comprar 8 APs buenos en vez de 12 baratos** y reutilizar el router de Telered.
+
+### Recomendación para esta escuela
+
+1. **Compra 1–2 APs de prueba** (5 GHz, PoE si es posible) y mide en vicedirección, biblioteca y un aula del fondo. La medición decide el número final.
+2. **Switch de 16 puertos** en dirección; si los APs son PoE, switch PoE; si no, switch básico + inyectores.
+3. **8–10 APs** como punto de partida, no 12; reserva 2 para agregar después.
+4. **UPS** para router, switch e inyectores; sin energía, no hay WiFi.
+5. **Patio**: AP outdoor o bajo alero con cable exterior; si no hay presupuesto, déjalo para la segunda fase.
+6. **SSIDs separados** con aislamiento de clientes; no prometas VLAN sin switch administrable.
+7. **Etiqueta y documenta** cada cable y AP; el próximo que entre no debería adivinar.
 
 ---
 
@@ -96,7 +227,7 @@ Sin estas respuestas, cualquier topología es una apuesta.
 
 ## 🗺️ Topología recomendada
 
-Para 8 ambientes y dos plantas, la topología correcta es **estrella jerárquica**, no cadena de switches:
+Para 12 espacios y dos plantas, la topología correcta es **estrella jerárquica**, no cadena de switches:
 
 ```text
 Internet
@@ -113,20 +244,21 @@ Internet
   └── trunk / fibra ──► [Switch planta alta] ──► aulas, vicedirección, APs
 ```
 
-### Distribución de los 8 ambientes
+### Distribución real de los 12 espacios
 
-| Planta | Ambientes | Tomas mínimas |
+| Planta | Espacios | APs / tomas en la variante WiFi-only |
 |---|---|---:|
-| Baja | Dirección, vicedirección, preceptoría, aula 1, aula 2, biblioteca | 2 por oficina/aula; 4 en biblioteca |
-| Alta | Aula 3, aula 4 | 2 por aula + AP de pasillo |
-| Pasillos | APs de techo | 1 por AP |
+| Baja | Dirección (router), vicedirección, sala de profesores/preceptoría, 3 aulas | 4–5 APs |
+| Alta | 3 aulas, biblioteca, preceptoría | 3–4 APs |
+| Exterior | Patio | 1 AP outdoor |
+| **Total** | **12 espacios** | **8–10 APs** (12 solo si la medición lo exige) |
 
-En total, un diseño cómodo ronda **24–30 tomas** contando APs, impresoras y reservas. No compres un switch de 48 puertos si no tienes tomas; compra el switch que puedas alimentar, rackear y mantener.
+Un diseño completo con tomas de aula, impresoras y reservas rondaría **24–30 tomas**, pero no es el objetivo de esta variante. Si algún día se hace la obra, el switch y el cableado deben permitir crecer sin rehacer todo.
 
 ### ¿Core separado o un solo switch?
 
 - **Recomendado:** un switch core de 8–24 puertos en el rack y un switch de acceso por planta. Permite trunk, VLANs, PoE y reemplazo por partes.
-- **Mínimo:** un switch administrable de 24 puertos en el rack y tiradas directas a los 8 ambientes, si ninguna supera los 90 m y el edificio lo permite.
+- **Mínimo:** un switch administrable de 24 puertos en el rack y tiradas directas a los 12 espacios, si ninguna supera los 90 m y el edificio lo permite.
 - **Evitar:** cadena de switches de 8 puertos de escritorio, uno colgando de otro, sin VLAN ni documentación.
 
 Si la distancia entre plantas o edificios supera los 100 m, o hay riesgos de tierra/tormenta, el backbone debe ser **fibra óptica**, no cobre.
@@ -215,14 +347,14 @@ No existe “la mejor marca” universal. Para una escuela, la prioridad es **so
 
 **Riesgos:** un solo dominio de broadcast, sin VLAN, sin aislamiento de invitados, sin PoE centralizado, sin gestión, bucles por cadena de switches y un solo punto de falla. Sirve para una semana, no para un año.
 
-### Nivel 2 — Recomendado para 8 ambientes
+### Nivel 2 — Recomendado para 12 espacios
 
 | Componente | Opciones habituales | Criterio |
 |---|---|---|
 | Firewall/router | MikroTik hEX/RB5009, TP-Link Omada ER605, Ubiquiti UniFi UXG-Lite, pfSense en mini PC | VLANs, DHCP, NAT, firewall, VPN |
 | Core | Switch administrable 8–24 puertos con 2 SFP | Trunk, VLAN, spanning tree, backups |
 | Acceso | 2 switches PoE 24 puertos (uno por planta) | PoE para APs, puertos de aula |
-| Wi-Fi | TP-Link Omada EAP610/650, Ubiquiti U6+, Aruba Instant On AP22 | 4–6 APs, gestión centralizada |
+| Wi-Fi | TP-Link Omada EAP610/650, Ubiquiti U6+, Aruba Instant On AP22 | 8–10 APs, gestión centralizada |
 | Rack | 12–18U, cerrado, con ventilación | Orden y seguridad |
 | UPS | 1–2 para firewall, core y switches | 15–30 min de autonomía |
 | Cableado | Cat6 cobre + keystones + patch panel | La base de todo |
@@ -240,7 +372,7 @@ Esta es la opción que suele tener mejor relación costo/beneficio: **marcas SMB
 | Redundancia | Fuentes redundantes, stack, segundo WAN | Continuidad real |
 | Operación | Monitoring, 802.1X, backups automáticos | Red administrada, no solo instalada |
 
-Para 8 ambientes, un core redundant de data center es **sobredimensionado**. Si hay que elegir dónde poner el dinero: **cableado certificado, UPS, APs suficientes, firewall y capacitación** antes que un switch de gama alta.
+Para 12 espacios, un core redundant de data center es **sobredimensionado**. Si hay que elegir dónde poner el dinero: **cableado certificado, UPS, APs suficientes, firewall y capacitación** antes que un switch de gama alta.
 
 ### Marcas baratas que conviene mirar
 
@@ -318,9 +450,9 @@ Antes de decir “está terminado”:
 | Situación | Decisión |
 |---|---|
 | No hay presupuesto ni aprobación | Parche temporal documentado, con fecha de revisión |
-| Hay 8 ambientes y se quiere estabilidad | **Nivel 2 recomendado**: firewall + 2 switches PoE + 4–6 APs + Cat6 |
+| Hay 12 espacios y se quiere estabilidad | **Nivel 2 recomendado**: firewall + 2 switches PoE + 8–10 APs + Cat6 |
 | Hay edificio nuevo, licitación o crecimiento | Nivel 3: fibra, enterprise, 802.1X, UPS y monitoreo |
-| Solo se necesita internet en dirección | Router del ISP + un AP; no construir una LAN para 8 ambientes |
+| Solo se necesita internet en dirección | Router del ISP + un AP; no construir una LAN para 12 espacios |
 | 30% sin internet instalado | 4G/5G o Starlink temporal; no compartir vecinos sin acuerdo; planificar ISP definitivo |
 
 La mejor inversión para una escuela no es el equipo más caro: es **cableado bien hecho, energía protegida, Wi-Fi suficiente y alguien capacitado para administrarlo**.

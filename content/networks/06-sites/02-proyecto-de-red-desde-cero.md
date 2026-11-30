@@ -119,7 +119,7 @@ Separa requisitos funcionales de no funcionales.
 | Presupuesto | ¿CAPEX y OPEX? | Nivel de equipamiento |
 | Legal/privacidad | ¿Datos de menores? ¿Registro? | Política de acceso y retención |
 
-**Salida:** lista priorizada con criterios medibles: “Wi-Fi en 8 ambientes”, “invitados aislados”, “UPS 20 minutos”, “red local sin internet”.
+**Salida:** lista priorizada con criterios medibles: “Wi-Fi en 12 espacios”, “invitados aislados”, “UPS 20 minutos”, “red local sin internet”.
 
 ---
 
@@ -346,7 +346,7 @@ Entregables mínimos:
 
 ## 📋 Empezar mañana: checklist mínimo
 
-- [ ] Plano del edificio y lista de 8 ambientes.
+- [ ] Plano del edificio y lista de 12 espacios.
 - [ ] Medir recorridos y ubicar rack.
 - [ ] Confirmar ISP, coaxil, bridge/IP y velocidad.
 - [ ] Definir VLANs y plan IP.

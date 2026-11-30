@@ -172,7 +172,7 @@ Un tester básico de continuidad no certifica Cat6. Para aceptación de obra, pi
 
 ---
 
-## 📦 BOM de cableado para 8 ambientes
+## 📦 BOM de cableado para una escuela de 12 espacios
 
 Ejemplo orientativo, no una lista de compra cerrada:
 
@@ -191,6 +191,8 @@ Ejemplo orientativo, no una lista de compra cerrada:
 | Certificación | 1 servicio | Informe por enlace |
 
 Si hay exterior: cable UV/armored, mensajero, protectores y fibra si el tramo lo exige.
+
+> En la variante **WiFi-only** del caso escolar, este BOM se reduce: una caja de 305 m, keystones para 8–10 APs, un switch de 16 puertos y PoE. No se compran 30 tomas ni dos patch panels si no hay bocas de aula.
 
 ---
 
